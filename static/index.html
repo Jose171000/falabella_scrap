@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Extractor Falabella Perú</title>
+
+  <meta
+    name="description"
+    content="Extractor de productos de Falabella Perú: precios, imágenes, descripción, ficha técnica y variantes."
+  >
+
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="hero-badge">FALABELLA PRODUCT EXTRACTOR</div>
+
+      <h1>Extractor de productos Falabella Perú</h1>
+
+      <p>
+        Pega únicamente el enlace del producto. La plataforma extraerá
+        precio, descuento, CMR, imágenes, descripción, ficha técnica,
+        vendedor, disponibilidad y variantes.
+      </p>
+    </header>
+
+    <section class="card extractor-card">
+      <label for="productUrl">
+        Enlace del producto de Falabella
+      </label>
+
+      <div class="input-group">
+        <input
+          id="productUrl"
+          type="url"
+          autocomplete="off"
+          placeholder="https://www.falabella.com.pe/falabella-pe/product/..."
+        >
+
+        <button id="extractButton" class="button primary">
+          <span class="button-text">Extraer producto</span>
+          <span class="spinner hidden"></span>
+        </button>
+      </div>
+
+      <div class="quick-links">
+        <button
+          class="quick-link"
+          data-url="https://www.falabella.com.pe/falabella-pe/product/150679329/GUANTES-DE-DIAMATE-DE-8.8GR-PARA-USO-AUTOMOTRIZ-CAJA-POR-100-UND-GATAMO/150679330"
+        >
+          Probar producto sin variante
+        </button>
+
+        <button
+          class="quick-link"
+          data-url="https://www.falabella.com.pe/falabella-pe/product/152140002/cubre-colchon-impermeable-antiacaros-resistente-a-chinches-y-lavable/152140004"
+        >
+          Probar producto con variante
+        </button>
+      </div>
+
+      <p id="status" class="status" aria-live="polite"></p>
+    </section>
+
+    <section id="result" class="result hidden">
+      <section class="card product-overview">
+        <div class="product-gallery-main">
+          <img
+            id="mainImage"
+            src=""
+            alt="Imagen principal del producto"
+          >
+        </div>
+
+        <div class="product-main-data">
+          <div id="brand" class="brand"></div>
+
+          <h2 id="productName"></h2>
+
+          <p id="seller" class="seller"></p>
+
+          <div class="price-area">
+            <span id="currentPrice" class="price-current"></span>
+            <span id="normalPrice" class="price-normal"></span>
+            <span id="discount" class="discount hidden"></span>
+          </div>
+
+          <div id="productBadges" class="badges"></div>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <button id="copyJsonButton" class="button secondary">
+          Copiar JSON
+        </button>
+
+        <button id="downloadJsonButton" class="button secondary">
+          Descargar JSON
+        </button>
+
+        <button id="downloadCsvButton" class="button secondary">
+          Descargar CSV de variantes
+        </button>
+
+        <button id="resetButton" class="button outline">
+          Nueva consulta
+        </button>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="card">
+          <h3>Datos principales</h3>
+          <div id="summary"></div>
+        </article>
+
+        <article class="card">
+          <h3>Ficha técnica</h3>
+          <div id="specifications"></div>
+        </article>
+      </section>
+
+      <section class="card">
+        <h3>Descripción</h3>
+        <div id="description" class="description"></div>
+      </section>
+
+      <section class="card">
+        <h3>Imágenes del producto</h3>
+        <div id="images" class="image-grid"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-title-row">
+          <div>
+            <h3>Variantes</h3>
+            <p id="variantInfo" class="muted"></p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="variantsTable" class="data-table"></table>
+        </div>
+      </section>
+
+      <section class="card raw-card">
+        <button id="toggleJsonButton" class="json-toggle">
+          Ver JSON completo
+        </button>
+
+        <pre id="jsonOutput" class="hidden"></pre>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    La información se obtiene desde contenido público del enlace consultado.
+    Los precios, stock y promociones pueden cambiar.
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
